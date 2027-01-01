@@ -1,12 +1,11 @@
 import os
 import json
 import requests
-读取 GitHub Secrets
 SERVERCHAN_KEY = os.environ.get("SERVERCHAN_KEY", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 STATE_FILE = "last_version.json"
-苹果 App Store 官方查询接口（WhatsApp iOS ID: 310633997）
+苹果 App Store 官方查询接口 (WhatsApp iOS ID: 310633997)
 API_URL = "https://itunes.apple.com/lookup?id=310633997&country=us"
 def get_ios_version():
 resp = requests.get(API_URL, timeout=15)
@@ -46,7 +45,7 @@ if last_version != latest_version:
     if not last_version:
         print("首次运行，已记录版本号，不发送通知。")
     else:
-        msg = f"WhatsApp iOS 有新版本：{latest_version}\n上次版本：{last_version}\n下载：{app_url}"
+        msg = f"WhatsApp iOS 有新版本: {latest_version}\n上次版本: {last_version}\n下载: {app_url}"
         print("版本已更新，通知已发送。")
         send_telegram(msg)
         send_serverchan("WhatsApp iOS 版本更新", msg)
