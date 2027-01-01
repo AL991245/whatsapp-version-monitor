@@ -10,7 +10,7 @@ STATE_FILE = "last_version.json"
 API_URL = "https://itunes.apple.com/lookup?id=310633997&country=us"
 
 def get_ios_version():
-resp = requests.get(API_URL, timeout=15)
+    resp = requests.get(API_URL, timeout=15)
 resp.raise_for_status()
 data = resp.json()
 if not data.get("results"):
