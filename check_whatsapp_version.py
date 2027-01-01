@@ -16,11 +16,7 @@ return
 url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
 r = requests.post(
 url,
-json={
-"chat_id": TELEGRAM_CHAT_ID,
-"text": text,
-"disable_web_page_preview": True
-},
+json={"chat_id": TELEGRAM_CHAT_ID, "text": text, "disable_web_page_preview": True},
 timeout=15
 )
 print(f"Telegram result: {r.status_code}")
@@ -33,23 +29,16 @@ r = requests.post(url, data={"title": title, "desp": desp}, timeout=15)
 print(f"ServerChan result: {r.status_code}")
 
 def main():
-try:
 resp = requests.get(API_URL, timeout=15)
 resp.raise_for_status()
 data = resp.json()
-except Exception as e:
-print(f"Request failed: {e}")
-raise
 
 if data.get("resultCount", 0) == 0 or not data.get("results"):
     raise RuntimeError("No results from App Store API")
 
 item = data["results"][0]
 latest_version = item["version"]
-app_url = item.get(
-    "trackViewUrl",
-    "https://apps.apple.com/us/app/whatsapp-messenger/id310633997"
-)
+app_url = item.get("trackViewUrl", "https://apps.apple.com/us/app/whatsapp-messenger/id310633997")
 
 last_version = ""
 if os.path.exists(STATE_FILE):
@@ -68,12 +57,7 @@ if last_version != latest_version:
         send_serverchan("WhatsApp iOS Update", msg)
 
     with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(
-            {"version": latest_version, "url": app_url},
-            f,
-            ensure_ascii=False,
-            indent=2
-        )
+        json.dump({"version": latest_version, "url": app_url}, f, ensure_ascii=False, indent=2)
 else:
     print("No version change.")
 if name == "main":
